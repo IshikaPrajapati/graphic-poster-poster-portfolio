@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Text Strips</title>
+
+<style>
+
+body {
+    margin: 0;
+    background: #241125;
+    overflow: hidden;
+    height: 100vh;
+}
+
+/* COMMON STRIP STYLE */
+.strip {
+    position: absolute;
+    width: 200%;
+    white-space: nowrap;
+    display: flex;
+    gap: 50px;
+    font-size: 28px;
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    opacity: 0.8;
+}
+
+/* TEXT ITEM */
+.strip span {
+    padding: 10px 0;
+}
+
+/* ANIMATIONS */
+@keyframes moveLeft {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+/* 1️⃣ LEFT SIDE (10° LEFT) */
+.strip1 {
+    top: 30%;
+    transform: rotate(-10deg);
+    border: 1px solid white;
+    animation: moveLeft 10s linear infinite;
+}
+</style>
+</head>
+
+<body>
+
+    <div class="strip strip1">
+    <span>Thank you for visiting site</span>
+    <span>Thank you for visiting site</span>
+    <span>Thank you for visiting site</span>
+    <span>Thank you for visiting site</span>
+    <span>Thank you for visiting site</span>
+    <span>Thank you for visiting site</span>
+    <span>Thank you for visiting site</span>
+    <span>Thank you for visiting site</span>
+</div>
+
+</body>
+</html>

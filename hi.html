@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slider</title>
+
+<style>
+
+.slider {
+    width: 100%;
+    height: var(--height);
+    overflow: hidden;
+    border: 1px solid red;
+
+    mask-image: linear-gradient(
+        to right,
+        transparent,
+        #000 10% 90%,
+        transparent
+    );
+}
+
+.slider .list {
+    display: flex;
+    position: relative;
+    min-width: calc(var(--width) * var(--quantity));
+}
+
+.slider .item {
+    width: var(--width);
+    height: var(--height);
+    position: absolute;
+    left: 100%;
+
+    animation: autoRun 10s linear infinite;
+    animation-delay: calc((10s / var(--quantity)) * (var(--position) - 1));
+}
+
+@keyframes autoRun {
+    from {
+        left: 100%;
+    }
+    to {
+        left: calc(var(--width) * -1);
+    }
+}
+
+.slider .item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="slider" style="
+    --width: 120px;
+    --height: 70px;
+    --quantity: 10;
+"> 
+    <div class="list">
+        <div class="item" style="--position:1;"><img src="is.jpeg"></div>
+        <div class="item" style="--position:2;"><img src="ishi.jpeg"></div>
+        <div class="item" style="--position:3;"><img src="canva.jpeg"></div>
+        <div class="item" style="--position:4;"><img src="cont.jpeg"></div>
+        <div class="item" style="--position:5;"><img src="h.jpeg"></div>
+        <div class="item" style="--position:6;"><img src="lunac.jpeg"></div>
+        <div class="item" style="--position:7;"><img src="div11.jpeg"></div>
+        <div class="item" style="--position:8;"><img src="div12.jpeg"></div>
+        <div class="item" style="--position:9;"><img src="div18.jpeg"></div>
+        <div class="item" style="--position:10;"><img src="pp.jpeg"></div>
+    </div>
+</div>
+
+</body>
+</html>

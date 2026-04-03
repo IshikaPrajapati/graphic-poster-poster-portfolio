@@ -1,0 +1,485 @@
+/* * {
+  box-sizing: border-box;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+@media (max-width: 768px) {
+  .portfolio-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .pf h1,
+  .o h1,
+  .rem h1 {
+    font-size: 50px;
+  }
+
+  .o h1 {
+    font-size: 100px;
+  }
+
+  h2 {
+    font-size: 16px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .aboutme {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .mine,
+  .text {
+    width: 100%;
+  }
+
+  .mine img {
+    width: 200px;
+    margin: 20px auto;
+  }
+
+  .text h1,
+  .text p {
+    text-align: center;
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .parent {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .parent > div {
+    grid-column: auto !important;
+    grid-row: auto !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .skills {
+    width: 100%;
+  }
+
+  .skill span {
+    width: 100px;
+    font-size: 14px;
+  }
+
+  .div17 {
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .parent1 {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: auto;
+  }
+
+  .parent1 div {
+    grid-column: auto !important;
+    grid-row: auto !important;
+    height: 150px;
+  }
+}
+
+
+@media (max-width: 480px) {
+  .pf h1,
+  .rem h1 {
+    font-size: 35px;
+  }
+
+  .o h1 {
+    font-size: 70px;
+  }
+
+  .div8 img {
+    width: 30px;
+    height: 30px;
+  }
+
+  .skill span {
+    width: 80px;
+    font-size: 12px;
+  }
+} */
+
+/* ================= RESPONSIVE CSS ================= */
+
+/* Tablet + Mobile */
+/* @media (max-width: 900px) {
+
+  .portfolio-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .pf h1,
+  .rem h1 {
+    font-size: 50px;
+  }
+
+  .o h1 {
+    font-size: 100px;
+  }
+
+  h2 {
+    text-align: center;
+    margin: 10px 0;
+  }
+
+  .aboutme {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .mine,
+  .text {
+    width: 100%;
+  }
+
+  .mine img {
+    width: 220px;
+    margin: auto;
+  }
+
+  .text h1,
+  .text p {
+    text-align: center;
+    width: 100%;
+  }
+
+  .parent {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+  }
+
+  .parent > div {
+    width: 100%;
+  }
+
+  .skill {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .skill span {
+    width: 100%;
+  }
+
+  .div17 {
+    width: 100%;
+  }
+
+  .parent1 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .parent1 div {
+    height: 150px;
+    grid-column: auto !important;
+    grid-row: auto !important;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .pf h1,
+  .rem h1 {
+    font-size: 35px;
+  }
+
+  .o h1 {
+    font-size: 70px;
+  }
+
+  .div8 img {
+    width: 30px;
+    height: 30px;
+  }
+
+  .skill span {
+    font-size: 12px;
+  }
+} */
+ /* ================= FORCE RESPONSIVE FIX ================= */
+
+@media (max-width: 900px) {
+
+  /* Reset everything */
+  .parent,
+  .parent1 {
+    display: block !important;
+  }
+
+  .parent > div,
+  .parent1 > div {
+    width: 100% !important;
+    height: auto !important;
+    margin-bottom: 20px;
+  }
+
+  /* Header fix */
+  .portfolio-container {
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+
+  .pf h1,
+  .rem h1 {
+    font-size: 45px !important;
+  }
+
+  .o h1 {
+    font-size: 90px !important;
+  }
+
+  h2 {
+    text-align: center !important;
+    margin: 10px 0 !important;
+  }
+
+  /* About section */
+  .aboutme {
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+
+  .mine,
+  .text {
+    width: 100% !important;
+    text-align: center;
+  }
+
+  .mine img {
+    width: 200px !important;
+    margin: 20px auto !important;
+  }
+
+  .text h1,
+  .text p {
+    text-align: center !important;
+  }
+
+  /* Skills */
+  .skill {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+
+  .skill span {
+    width: 100% !important;
+  }
+
+  /* Social */
+  .div17 {
+    width: 100% !important;
+  }
+
+  /* Image strip */
+  .div8 {
+    flex-wrap: wrap;
+  }
+
+  /* Gallery images fix */
+  .demoimg {
+    height: auto !important;
+  }
+}
+
+
+/* Extra small devices */
+@media (max-width: 480px) {
+
+  .pf h1,
+  .rem h1 {
+    font-size: 30px !important;
+  }
+
+  .o h1 {
+    font-size: 60px !important;
+  }
+
+  .div8 img {
+    width: 25px !important;
+    height: 25px !important;
+  }
+
+  .mine img {
+    width: 150px !important;
+  }
+}
+
+/* ---------------------------------- */
+/* ================= FIXED RESPONSIVE ================= */
+
+@media (max-width: 900px) {
+
+  /* 🔥 Portfolio Text Fix */
+  .pf h1,
+  .rem h1 {
+    font-size: 50px !important;
+  }
+
+  .o h1 {
+    font-size: 100px !important;
+  }
+
+  /* 🔥 SKILLS → Horizontal */
+  .div9 {
+    flex-direction: row !important;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .div9 h1 {
+    font-size: 25px !important;
+  }
+
+  /* 🔥 Skill Bars Fix */
+  .skills {
+    width: 100% !important;
+  }
+
+  .skill {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .skill span {
+    width: 100px !important;
+    font-size: 14px;
+  }
+
+  .bar {
+    flex: 1 !important;
+    width: 100% !important;
+  }
+
+  /* 🔥 Prevent overflow */
+  .parent {
+    overflow: hidden;
+  }
+}
+
+
+/* 📱 Small Phones */
+@media (max-width: 480px) {
+
+  .pf h1,
+  .rem h1 {
+    font-size: 35px !important;
+  }
+
+  .o h1 {
+    font-size: 70px !important;
+  }
+
+  /* Smaller skills text */
+  .div9 h1 {
+    font-size: 18px !important;
+  }
+
+  .skill span {
+    font-size: 12px;
+    width: 80px !important;
+  }
+
+  /* Make bars clearly visible */
+  .bar {
+    height: 8px;
+  }
+}
+
+
+/* ---------------------------- */
+
+/* ===== LOCK HEADER SAME ON ALL SCREENS ===== */
+
+@media (max-width: 900px) {
+
+  .header {
+    align-items: flex-end !important;
+    padding-right: 8% !important;
+  }
+
+  .portfolio-container {
+    flex-direction: row !important;   /* no stacking */
+    justify-content: flex-end !important;
+    align-items: center !important;
+  }
+
+  .pf h1,
+  .rem h1 {
+    font-size: 100px !important;   /* same as desktop */
+  }
+
+  .o h1 {
+    font-size: 220px !important;   /* same as desktop */
+  }
+
+  h2 {
+    text-align: right !important;
+    margin-right: 20px !important;
+    font-size: 20px !important;
+  }
+}
+/* ------------------------ */
+/* ------------------------------------------ */
+/* ------------------------------ */
+/* ----------------------------- */
+/* REMOVE SCROLLBAR COMPLETELY */
+.slider::-webkit-scrollbar {
+    display: none;
+}
+
+.slider {
+    overflow: hidden;   /* 🔥 IMPORTANT: no scroll */
+    width: 100%;
+    background: white;
+    padding: 15px 0;
+    /* border-radius: 1px solid #241125; */
+}
+
+/* Moving container */
+.track {
+    display: flex;
+    width: max-content;
+    animation: slide 12s linear infinite;
+}
+
+/* Text style */
+.textt {
+    white-space: nowrap;
+    padding: 0 40px;
+    font-size: 20px;
+    color: #242424;
+    flex-shrink: 0;
+}
+
+/* Animation */
+@keyframes slide {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}

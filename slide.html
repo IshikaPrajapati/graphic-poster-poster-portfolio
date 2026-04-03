@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    /* Container */
+.slider {
+    overflow: hidden;
+    width: 100%;
+    background: white;
+    padding: 15px 0;
+}
+
+/* Moving track */
+.track {
+    display: flex;
+    width: max-content;
+    animation: slide 10s linear infinite;
+}
+
+/* Text */
+.text {
+    white-space: nowrap;
+    padding: 0 40px;
+    font-size: 20px;
+    color: #242424;
+    flex-shrink: 0;
+}
+
+/* Smooth infinite loop */
+@keyframes slide {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+    </style>
+</head>
+
+<body>
+   <div class="slider">
+    <div class="track">
+
+        <!-- FIRST SET -->
+        <div class="text">Thank you for visiting site</div>
+        <div class="text">Thank you for visiting site</div>
+        <div class="text">Thank you for visiting site</div>
+        <div class="text">Thank you for visiting site</div>
+
+        <!-- DUPLICATE SAME SET -->
+        <div class="text">Thank you for visiting site</div>
+        <div class="text">Thank you for visiting site</div>
+        <div class="text">Thank you for visiting site</div>
+        <div class="text">Thank you for visiting site</div>
+
+    </div>
+</div>
+</body>
+
+</html>

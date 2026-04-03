@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        body {
+            background-color: white;
+        }
+
+        .header {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            /* Stack portfolio and h2 vertically */
+            justify-content: center;
+            /* Center the whole group */
+            align-items: flex-end;
+            /* Keep it aligned to the right */
+            padding-right: 8%;
+            /* Adjusted padding for better balance */
+            color: white;
+            font-family: Cambria, Cochin, Georgia, Times, serif;
+        }
+
+        .bg-zoom {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("ishi.jpeg");
+            background-size: cover;
+            background-position: center;
+            z-index: -1;
+            animation: quickZoom 2s ease-out forwards;
+        }
+
+        @keyframes quickZoom {
+            0% {
+                transform: scale(1.3);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .portfolio-container {
+            display: flex;
+            align-items: center;
+            gap: 0;
+        }
+
+        .pf h1,
+        .o h1,
+        .rem h1 {
+            margin: 0;
+            line-height: 1;
+            font-size: 100px;
+            font-weight: bolder;
+            animation: slideInUp 2s ease-out forwards;
+        }
+
+        .o h1 {
+            font-size: 220px;
+        }
+
+        /* Cursive h2 styling */
+        h2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 20px;
+            margin-top: -20px;
+            /* Pulls it closer to the large "O" */
+            margin-right: 20px;
+            /* Slight offset for style */
+            font-weight: 30px;
+            opacity: 0;
+            animation: slideInUp 2s ease-out 0.5s forwards;
+            /* 0.5s delay for a layered look */
+        }
+
+        @keyframes slideInUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                align-items: center;
+                /* Center text on mobile */
+                padding-right: 0;
+            }
+
+            h2 {
+                margin-right: 0;
+                margin-top: 5px;
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .aboutext {
+            font-size: 25px;
+            padding-left: 30px;
+            color: #372238;
+            font-family: cursive;
+            margin: 4px 0px -7px 0px;
+        }
+
+        .aboutme {
+            background-color: white;
+            display: flex;
+        }
+
+        .mine {
+            margin-top: 20px;
+            width: 50%;
+        }
+
+        @keyframes reveal {
+            from {
+                opacity: 0;
+                transform: scale(0.5) translateY(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .mine img {
+            border-radius: 100%;
+            width: 350px;
+            margin: 10px 0 10px 40px;
+
+            /* Link animation to the scroll position */
+            animation: reveal linear both;
+            animation-timeline: view();
+
+            /* range: starts when 5% of img enters bottom, finishes when 30% is in */
+            animation-range: entry 5% cover 30%;
+        }
+
+
+        .text {
+            width: 50%;
+            margin-top: 10px;
+            margin-bottom: 10x;
+        }
+
+        .text h1 {
+            color: #241125;
+            width: 90%;
+            text-align: right;
+            margin: 10px 0px -20px 0px;
+            font-size: 40px;
+            font-weight: bolder;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+        }
+
+        .text p {
+            text-align: right;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            width: 90%;
+            padding-top: 45px;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        /* css grid */
+        .parent {
+            display: grid;
+            grid-template-columns: repeat(11, 1fr);
+            grid-template-rows: repeat(8, 1fr);
+            grid-template-rows: auto;
+            gap: 15px;
+
+            /* Make it one section */
+            min-height: 100vh;
+            padding: 30px;
+            box-sizing: border-box;
+
+            /* Theme */
+            background: white;
+            border-radius: 20px;
+        }
+
+        .div1 {
+            grid-column: span 4 / span 4;
+        }
+
+        .div1 h1,
+        .div16 h2 {
+            color: #241125;
+            text-align: center;
+            font-family: 'Poppins', sans-serif;
+            letter-spacing: 2px;
+        }
+
+        .div1 h1 {
+            font-size: 40px;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            text-align: center;
+            font-variant: small-caps;
+        }
+
+        .div8 {
+            grid-column: 1 / 5;
+            /* same width as before */
+            grid-row: 2;
+            /* moves it just below heading */
+            border: solid 3px #241125;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            padding: 12px;
+            border-radius: 25px;
+        }
+
+        .div8 img {
+            width: 40px;
+            height: 40px;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .div8 img:hover {
+            transform: scale(1.2);
+            box-shadow: 0 0 10px #ff4d6d;
+        }
+
+        /* Definition of the movement */
+        @keyframes revealLinear {
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(0.8);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .imges {
+            width: 100%;
+            border-radius: 15px;
+            object-fit: cover;
+            animation: revealLinear both;
+            animation-timeline: view();
+            /* Tracks the image as it enters the viewport */
+            /* Triggers the animation when the image is between 10% and 40% into the screen */
+            animation-range: entry 10% cover 40%;
+        }
+
+        .div9 {
+            grid-column: span 2 / span 2;
+            grid-row: span 3 / span 3;
+            grid-column-start: 1;
+            grid-row-start: 6;
+        }
+
+        .div9 {
+            display: flex;
+            flex-direction: column;
+            /* vertical */
+            align-items: center;
+            gap: 5px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .div9 h1 {
+            color: #241125;
+            margin: 0;
+            font-size: 32px;
+        }
+
+        .div10 {
+            grid-column: span 3 / span 3;
+            grid-row: span 3 / span 3;
+            grid-column-start: 3;
+            grid-row-start: 6;
+            width: 100%;
+            margin: auto;
+        }
+
+        .div10 ul {
+            padding-left: 20px;
+        }
+
+        .div10 li {
+            font-size: 16px;
+            color: #241125;
+            margin: 8px 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .div11 {
+            grid-column: span 2 / span 2;
+            grid-row: span 5 / span 5;
+            grid-column-start: 5;
+            grid-row-start: 1;
+        }
+
+        .div11 img {
+            width: 200px;
+        }
+
+        .div12 {
+            grid-column: span 2 / span 2;
+            grid-row: span 3 / span 3;
+            grid-column-start: 6;
+            grid-row-start: 6;
+        }
+
+        .div12 img {
+            width: 200px;
+        }
+
+        .div13 {
+            grid-column: span 3 / span 3;
+            grid-row: span 4 / span 4;
+            grid-column-start: 7;
+            grid-row-start: 1;
+        }
+
+        .skills {
+            width: 80%;
+            margin: auto;
+            color: #241125;
+        }
+
+        .skill {
+            display: flex;
+            align-items: center;
+            margin: 15px 0;
+            gap: 15px;
+        }
+
+        .skill span {
+            width: 120px;
+            /* fixed width for alignment */
+        }
+
+        .bar {
+            flex: 1;
+            /* takes remaining space */
+            height: 10px;
+            background: #333;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            border-radius: 10px;
+        }
+
+        /* Levels */
+        .canva {
+            width: 95%;
+            background: #00c4cc;
+        }
+
+        .figma {
+            width: 85%;
+            background: #a259ff;
+        }
+
+        .ms {
+            width: 80%;
+            background: #0078d4;
+        }
+
+        .ps {
+            width: 75%;
+            background: #31a8ff;
+        }
+
+        .photopea {
+            width: 85%;
+            background: #18a497;
+        }
+
+        .ink {
+            width: 70%;
+            background: #000;
+        }
+
+        .lunacy {
+            width: 75%;
+            background: #ff7a00;
+        }
+
+
+        .div16 {
+            grid-column: span 5 / span 5;
+            grid-column-start: 7;
+            grid-row-start: 5;
+        }
+
+        .div17 {
+            grid-column: span 4 / span 4;
+            grid-row: span 3 / span 3;
+            grid-column-start: 8;
+            grid-row-start: 6;
+        }
+
+        .div17 {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 60%;
+            margin: auto;
+        }
+
+        .social-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: #241125;
+            padding: 10px 15px;
+            border-radius: 10px;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            transition: 0.3s;
+        }
+
+        .social-item i {
+            font-size: 20px;
+            width: 30px;
+            text-align: center;
+        }
+
+        .social-item span {
+            font-size: 16px;
+        }
+
+        /* Hover */
+        .social-item:hover {
+            background: #ff4d6d;
+            transform: translateX(8px);
+        }
+
+        .div18 {
+            grid-column: span 2 / span 2;
+            grid-row: span 2 / span 2;
+            grid-column-start: 10;
+            grid-row-start: 1;
+        }
+
+        .div18 img {
+            width: 200px;
+        }
+
+        .div19 {
+            grid-column: span 2 / span 2;
+            grid-row: span 2 / span 2;
+            grid-column-start: 10;
+            grid-row-start: 3;
+        }
+
+        .div19 img {
+            width: 200px;
+        }
+
+        /* --------------------- */
+
+        .parent1 {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            grid-template-rows: repeat(12, 80px);
+            gap: 10px;
+            /* 8px and 1fr */
+
+        }
+
+        .parent1 div {
+            overflow: hidden;
+            border-radius: 15px;
+            position: relative;
+        }
+
+        .di1 {
+            grid-column: span 2 / span 2;
+            grid-row: span 2 / span 2;
+        }
+
+        .di2 {
+            grid-column: span 3 / span 3;
+            grid-row: span 2 / span 2;
+            grid-column-start: 3;
+        }
+
+        .di3 {
+            grid-column: span 3 / span 3;
+            grid-row: span 4 / span 4;
+            grid-column-start: 1;
+            grid-row-start: 3;
+        }
+
+        .di4 {
+            grid-column: span 2 / span 2;
+            grid-row: span 3 / span 3;
+            grid-column-start: 4;
+            grid-row-start: 3;
+        }
+
+        .di6 {
+            grid-column: span 3 / span 3;
+            grid-row: span 2 / span 2;
+            grid-column-start: 1;
+            grid-row-start: 7;
+        }
+
+        .di10 {
+            grid-column: span 2 / span 2;
+            grid-row: span 4 / span 4;
+            grid-column-start: 1;
+            grid-row-start: 9;
+        }
+
+        .di11 {
+            grid-column: span 3 / span 3;
+            grid-row: span 2 / span 2;
+            grid-column-start: 3;
+            grid-row-start: 9;
+        }
+
+        .di13 {
+            grid-row: span 2 / span 2;
+            grid-column-start: 8;
+            grid-row-start: 9;
+        }
+
+        .di16 {
+            grid-column: span 4 / span 4;
+            grid-row: span 2 / span 2;
+            grid-column-start: 3;
+            grid-row-start: 11;
+        }
+
+        .di17 {
+            grid-column: span 3 / span 3;
+            grid-row: span 3 / span 3;
+            grid-column-start: 4;
+            grid-row-start: 6;
+        }
+
+        .di18 {
+            grid-column: span 2 / span 2;
+            grid-row: span 2 / span 2;
+            grid-column-start: 6;
+            grid-row-start: 9;
+        }
+
+        .di20 {
+            grid-column: span 2 / span 2;
+            grid-row: span 2 / span 2;
+            grid-column-start: 7;
+            grid-row-start: 11;
+        }
+
+        .di21 {
+            grid-column: span 4 / span 4;
+            grid-row: span 4 / span 4;
+            grid-column-start: 9;
+            grid-row-start: 9;
+        }
+
+        .di22 {
+            grid-column: span 3 / span 3;
+            grid-row: span 3 / span 3;
+            grid-column-start: 6;
+            grid-row-start: 1;
+        }
+
+        .di23 {
+            grid-column: span 3 / span 3;
+            grid-row: span 2 / span 2;
+            grid-column-start: 6;
+            grid-row-start: 4;
+        }
+
+        .di24 {
+            grid-column: span 4 / span 4;
+            grid-row: span 3 / span 3;
+            grid-column-start: 7;
+            grid-row-start: 6;
+        }
+
+        .di25 {
+            grid-column: span 2 / span 2;
+            grid-row: span 3 / span 3;
+            grid-column-start: 11;
+            grid-row-start: 6;
+        }
+
+        .di26 {
+            grid-column: span 2 / span 2;
+            grid-row: span 3 / span 3;
+            grid-column-start: 9;
+            grid-row-start: 1;
+        }
+
+        .di27 {
+            grid-column: span 2 / span 2;
+            grid-row: span 2 / span 2;
+            grid-column-start: 11;
+            grid-row-start: 1;
+        }
+
+        .di28 {
+            grid-column: span 2 / span 2;
+            grid-row: span 2 / span 2;
+            grid-column-start: 9;
+            grid-row-start: 4;
+        }
+
+        .di29 {
+            grid-column: span 2 / span 2;
+            grid-row: span 3 / span 3;
+            grid-column-start: 11;
+            grid-row-start: 3;
+        }
+
+        .demoimg {
+            height: 100%;
+            width: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+
+        }
+
+        .parent1 div:hover .demoimg {
+            transform: scale(1.3);
+        }
+
+        /* --------------------------------------- */
+        .visitor-counter {
+            background: #241125;
+            color: white;
+            width: 180px;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            font-family: 'Poppins', sans-serif;
+            margin: 20px auto;
+        }
+
+        .visitor-counter h3 {
+            margin-bottom: 10px;
+            font-size: 16px;
+            letter-spacing: 1px;
+        }
+
+        .visitor-counter .count {
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            background: white;
+            color: #241125;
+            padding: 8px;
+            border-radius: 8px;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .visitor-counter {
+                width: 140px;
+                padding: 10px;
+            }
+
+            .visitor-counter .count {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <!-- Separate div for the zooming image -->
+        <div class="bg-zoom"></div>
+
+        <div class="portfolio-container">
+            <div class="pf">
+                <h1>p</h1>
+                <h1>f</h1>
+            </div>
+            <div class="o">
+                <h1>O</h1>
+            </div>
+            <div class="rem">
+                <h1>rt</h1>
+                <h1>lio</h1>
+            </div>
+        </div>
+        <h2>- Ishika Prajapati</h2>
+    </div>
+    <p class="aboutext">About me</p>
+    <div class="aboutme">
+        <div class="mine">
+
+            <img src="1.jpeg" alt="aboutimg">
+        </div>
+        <div class="text">
+            <h1>ISHIKA</h1>
+            <h1>PRAJAPATI</h1>
+            <p>I am a creative designer specializing in visual design, blending aesthetic visuals with impactful
+                communication. As a designer, I bring a unique, imaginative perspective to every project. My work
+                balances creativity and professionalism, delivering designs that are both visually appealing and
+                purpose-driven. I focus on clarity, detail, and originality, ensuring each design effectively connects
+                with its audience while maintaining a distinctive artistic identity.</p>
+        </div>
+    </div>
+
+
+    <div class="parent">
+        <div class="div1">
+            <h1>Software</h1>
+        </div>
+        <div class="div8">
+            <img src="canva.jpeg">
+            <img src="figma.jpeg">
+            <img src="ps.jpeg">
+            <img src="msd.jpeg">
+            <img src="pp.jpeg">
+            <img src="lunac.jpeg">
+        </div>
+        <div class="div9">
+            <h1>S</h1>
+            <h1>K</h1>
+            <h1>I</h1>
+            <h1>L</h1>
+            <h1>L</h1>
+            <h1>S</h1>
+        </div>
+        <div class="div10">
+            <ul>
+                <li>Visual Design</li>
+                <li>Color Theory</li>
+                <li>Client Oriented Design</li>
+                <li>Layout & Compositions</li>
+            </ul>
+        </div>
+        <div class="div11">
+            <img src="div11.jpeg" alt="div11" class="imges">
+        </div>
+        <div class="div12">
+            <img src="div12.jpeg" alt="div12" class="imges">
+        </div>
+        <div class="div13">
+            <section class="skills">
+
+                <div class="skill">
+                    <span>Canva</span>
+                    <div class="bar">
+                        <div class="progress canva"></div>
+                    </div>
+                </div>
+
+                <div class="skill">
+                    <span>Figma</span>
+                    <div class="bar">
+                        <div class="progress figma"></div>
+                    </div>
+                </div>
+
+                <div class="skill">
+                    <span>MS Designer</span>
+                    <div class="bar">
+                        <div class="progress ms"></div>
+                    </div>
+                </div>
+
+                <div class="skill">
+                    <span>Photoshop</span>
+                    <div class="bar">
+                        <div class="progress ps"></div>
+                    </div>
+                </div>
+
+                <div class="skill">
+                    <span>Photopea</span>
+                    <div class="bar">
+                        <div class="progress photopea"></div>
+                    </div>
+                </div>
+
+                <div class="skill">
+                    <span>Inkscape</span>
+                    <div class="bar">
+                        <div class="progress ink"></div>
+                    </div>
+                </div>
+
+                <div class="skill">
+                    <span>Lunacy</span>
+                    <div class="bar">
+                        <div class="progress lunacy"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div class="div17">
+            <h1 style="text-align: center; margin-bottom: 10px;">Contect</h1>
+
+            <div class="social-item">
+                <i class="fab fa-instagram"></i>
+                <span>@your_instagram</span>
+            </div>
+
+            <div class="social-item">
+                <i class="fab fa-linkedin"></i>
+                <span>your-linkedin</span>
+            </div>
+
+            <div class="social-item">
+                <i class="fab fa-github"></i>
+                <span>your-github</span>
+            </div>
+
+            <div class="social-item">
+                <i class="fas fa-envelope"></i>
+                <span>your@email.com</span>
+            </div>
+        </div>
+        <div class="div18">
+            <img src="div18.jpeg" alt="div18" class="imges">
+        </div>
+
+    </div>
+    <div class="demo">
+
+        <div class="parent1">
+            <div class="di1">
+                <img src="pizza.jpeg" alt="ish" class="demoimg">
+            </div>
+            <div class="di2">
+                <img src="car.jpeg" alt="ish" class="demoimg">
+            </div>
+            <div class="di3">
+                <img src="quawali.jpeg" alt="ish" class="demoimg">
+            </div>
+            <div class="di4">
+                <img src="d&k.jpeg" alt="ish" class="demoimg">
+            </div>
+            <div class="di6">
+                <img src="sh.jpeg" alt="ish" class="demoimg">
+            </div>
+            <div class="di10">
+                <img src="cad.jpeg" alt="ish" class="demoimg">
+            </div>
+            <div class="di11">
+                <img src="sc.jpeg" alt="ish" class="demoimg">
+            </div>
+            <div class="di13">
+                <img src="quawali.jpeg" alt="ish" class="demoimg">
+            </div>
+            <div class="di16">
+                <img src="car.jpeg" alt="ish" class="demoimg">
+            </div>
+            <div class="di17">
+                <img src="sh.jpeg" alt="ish" class="demoimg">
+            </div>
+            <div class="di18">
+                <img src="cad.jpeg" alt="ish" class="demoimg">
+            </div>
+            <div class="di20">
+                <img src="d&k.jpeg" alt="ish" class="demoimg">
+            </div>
+            <div class="di21">
+                <img src="quawali.jpeg" alt="ish" class="demoimg">
+            </div>
+            <div class="di22">
+                <img src="sh.jpeg" alt="ish" class="demoimg">
+            </div>
+            <div class="di23">
+                <img src="pizza.jpeg" alt="ish" class="demoimg">
+            </div>
+            <div class="di24">
+                <img src="cad.jpeg" alt="ish" class="demoimg">
+            </div>
+            <div class="di25">
+                <img src="quawali.jpeg" alt="ish" class="demoimg">
+            </div>
+            <div class="di26">
+                <img src="sh.jpeg" alt="ish" class="demoimg">
+            </div>
+            <div class="di27">
+                <img src="pizza.jpeg" alt="ish" class="demoimg">
+            </div>
+            <div class="di28">
+                <img src="car.jpeg" alt="ish" class="demoimg">
+            </div>
+            <div class="di29">
+                <img src="pizza.jpeg" alt="ish" class="demoimg">
+            </div>
+        </div>
+
+    </div>
+
+    <div class="slider">
+        <div class="track">
+            <!-- Repeat for smooth infinite -->
+            <div class="textt">Thank you for visiting site</div>
+            <div class="textt">Thank you for visiting site</div>
+            <div class="textt">Thank you for visiting site</div>
+            <div class="textt">Thank you for visiting site</div>
+        </div>
+    </div>
+
+    <div class="visitor-counter">
+        <h3>Visitors</h3>
+        <div class="count" id="visitCount">0000</div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
